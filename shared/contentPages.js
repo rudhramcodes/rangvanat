@@ -81,104 +81,142 @@ Follow the care label and product-specific instructions. If they are unclear, as
   {
     slug: 'terms',
     title: 'Terms of service',
-    body: `These studio terms outline how we craft, sell and deliver our handloom garments and artisanal textiles. By exploring our collections, placing an order request, or commissioning a bespoke piece with Rangvanat, you agree to these terms.
+    body: `These terms explain how Rangvanat Studio provides this website and accepts orders for clothing, textiles and related studio services. By using the website or placing an order, you agree to these terms together with the policies linked on this page.
 
-## Orders and craft commitments
-Every piece at Rangvanat is handcrafted with pure handspun khadi cotton, muslin, or silk. When you submit an order request, we confirm inventory availability or reserve artisan loom capacity for made-to-order designs. An order request is acknowledged once placed; our mutual sales commitment is finalized when stock is reserved and dispatch or handcrafting commences.
+## Using this website
+You may browse and shop for personal, lawful use. Please do not misuse the website, attempt to interfere with its security or operation, copy its content for commercial use, or place a false or fraudulent order. Product availability, website features and these terms may change when the studio updates its collections or services.
 
-## Bespoke and made-to-order commissions
-Where a garment offers a Custom sizing option, our master pattern cutters tailor the silhouette directly from your provided measurements. Because custom pieces and cut yardage are created exclusively for your frame and cannot be repurposed, bespoke orders require confirmed measurements before cutting begins and cannot be cancelled or altered once weaving commences.
+## Product information and handmade character
+We aim to describe and photograph every piece accurately. Screen settings can affect how colours appear, and handcrafted textiles may show small variations in weave, texture, selvedge or shade. These variations are part of the individual character of the cloth; they do not affect your rights if an item is damaged, defective or materially different from its description. Check the product page for composition, dimensions, selling unit, care guidance and what is included.
 
-## Pricing and transparent taxation
-All prices displayed across our catalog are in Indian Rupees (INR) and include applicable Goods and Services Tax (GST). Delivery fees and eligible discounts are calculated transparently before order placement. For Cash on Delivery (COD) orders, payment is due upon courier handover; an order confirmation is an unpaid acknowledgement, not a final tax invoice. Official tax invoices are issued upon successful payment collection.
+## Orders and acceptance
+Submitting checkout details creates an order request. We may contact you to confirm stock, measurements, delivery details or payment before accepting it. An order can be declined or cancelled if an item is unavailable, the price or description contains a material error, delivery is not serviceable, payment is not completed when required, or the request appears unlawful or fraudulent. If payment has already been collected for an order we cannot fulfil, it will be returned through the applicable payment method.
 
-## The character of handloom textiles
-Our fabrics are spun on traditional amber charkhas and woven on handlooms by master weavers in Gujarat. Subtle variations in thread density, slub textures, natural selvedges, and slight tone nuances from botanical and mineral dye batches are authentic marks of genuine Khadi, not defects. We celebrate the human touch inherent in slow textile craft.
+## Prices and payment
+Prices are shown in Indian Rupees unless stated otherwise. Any applicable taxes, delivery charges and discounts are shown before you confirm the order. Use only the payment methods currently offered at checkout. A Cash on Delivery confirmation records an unpaid order; payment remains due when the parcel is delivered.
 
-## Care guidance and garment longevity
-Handcrafted textiles require gentle handling. We provide specific wash and care guidance on every product page and stitched garment label. Rangvanat cannot accept liability for fabric damage, shrinkage, or colour loss resulting from harsh machine washing, chemical detergents, bleaching, or wringing contrary to our care instructions.
+## Custom and made-to-order pieces
+Custom sizing is available only where the product page offers it or the studio confirms it in writing. You are responsible for providing complete and accurate measurements and approving any requested details before work begins. Changes or cancellations may not be possible after fabric has been cut, altered or work has started. Any restriction on returning a personalised piece will be explained before the order is confirmed and does not limit rights that cannot legally be excluded.
 
-## Studio jurisdiction and dispute resolution
-Rangvanat Studio operates under the laws of the Republic of India. Any claim, dispute, or question arising in connection with our services, products, or deliveries shall be subject to the exclusive jurisdiction of the competent courts in Surat District, Gujarat.`,
+## Delivery, cancellations and returns
+Processing and delivery estimates are not guarantees and may vary by piece and destination. Our Shipping & delivery and Returns & exchanges pages explain dispatch, tracking, address changes, cancellations, exchanges and refunds. Please contact the studio before sending any item back so that it can provide the correct return instructions.
+
+## Care and responsibility
+Follow the care label and product-specific instructions supplied with your piece. We are not responsible for damage caused by use, storage, alteration or cleaning that is inconsistent with those instructions. Nothing in these terms excludes responsibility, warranties or remedies that cannot be excluded under applicable law.
+
+## Intellectual property
+The Rangvanat name, photographs, artwork, product descriptions, textile stories and website design belong to Rangvanat Studio or are used with permission. You may not reproduce, publish, sell or commercially exploit them without written permission.
+
+## Governing law and contact
+These terms are governed by the laws of India. Before starting a formal dispute, please contact Rangvanat Studio so we can try to resolve the concern directly. Questions about an order or these terms can be sent to rangvanat.official@gmail.com or +91 98255 73657.`,
   },
   {
     slug: 'shipping',
     title: 'Shipping & delivery',
-    body: `We dispatch every handcrafted piece with care from our atelier in Bardoli, Gujarat, partnering with insured premium couriers to deliver safely across India.
+    body: `Orders are prepared at Rangvanat Studio in Bardoli, Gujarat and sent to serviceable addresses in India. This page explains what happens between order confirmation and delivery.
 
-## Dispatch timelines and weaving time
-- Ready-to-ship catalog pieces: Inspected, hand-pressed, and handed over to our logistics partner within 2 to 3 business days following confirmation.
-- Made-to-order pieces: Master pattern cutting, hand-weaving, and bespoke tailoring require 10 to 14 business days before dispatch. Estimated delivery windows are shown at checkout based on your delivery PIN code.
+## Processing and making time
+Ready pieces are checked and packed before dispatch. Custom, altered and made-to-order pieces need additional studio time before they can be sent. The relevant product page or order confirmation will provide the current estimate for your piece. Processing begins only after the order and any required measurements or payment have been confirmed.
 
-## Delivery fees and complimentary thresholds
-We believe handcrafted clothing should reach you with complete transparency:
-- Orders of ₹5,000 and above: Complimentary insured delivery to all serviceable Indian PIN codes.
-- Orders below ₹5,000: Flat delivery fee of ₹250 per shipment across India.
-- Sustainable packaging: Every piece is placed in a breathable, reusable unbleached cotton muslin pouch with zero single-use plastics.
+## Delivery availability and charges
+Enter a complete delivery address and PIN code at checkout so availability can be checked. Any delivery charge is shown before you confirm the order. If the address is not serviceable, the studio will contact you to discuss an available alternative or cancel the order and return any collected payment.
 
-## Serviceability and PIN code verification
-We ship to over 19,000 PIN codes across India through verified courier partners including Blue Dart, Delhivery, and India Post Speed Post. You can confirm delivery availability directly on any product page using our PIN code check tool before placing your order.
+## Estimated delivery
+Delivery estimates begin after dispatch, not on the date the order is placed. They are provided as guidance and can change because of the destination, courier operations, public holidays, weather, local restrictions or other events outside the studio's control. If a delay materially affects your order, contact the studio and we will help check its status.
 
-## Private courier tracking
-Once your parcel is handed to the courier, an email and SMS/WhatsApp notification is dispatched containing your courier airway bill number. You can also follow your parcel's real-time journey through our Track Order page using your order number and private access key.
+## Tracking your parcel
+Tracking becomes available after the parcel is handed to the delivery partner and the studio records the dispatch details. Use Track Order with your order number and private access key, or sign in to the account used for the purchase. Keep the access key private because it provides access to order information.
 
-## Delivery attempts and address amendments
-Couriers will make up to three consecutive attempts to deliver your package at the registered shipping address. If an address correction is needed after placing an order, please contact the atelier via email or WhatsApp within 12 hours of order confirmation. Once an order is in transit with the logistics carrier, rerouting is subject to courier feasibility.`,
+## Address changes
+Review the recipient name, phone number, street address, landmark, city, state and PIN code before placing the order. If something is incorrect, contact the studio as soon as possible. We will try to update an order that has not been dispatched, but an address cannot always be changed once the parcel is with the delivery partner. Additional delivery costs caused by an incorrect or incomplete address may need to be paid by the customer where permitted.
+
+## Delivery and receipt
+Please ensure that someone is available to receive the parcel and follow any instructions sent by the delivery partner. If the parcel appears opened or seriously damaged, photograph the outer packaging before opening it and contact the studio promptly. Do not discard the packaging or item while the concern is being reviewed.
+
+## Missing or delayed parcels
+If tracking has not updated for an unusual period, shows delivery when you have not received the parcel, or the parcel returns to the studio, contact us with the order number. We will review the available tracking information with the delivery partner and explain the next step. A returned parcel can be re-sent only after the address, serviceability and any applicable additional delivery charge are confirmed.
+
+## Need help?
+For delivery assistance, write to rangvanat.official@gmail.com or call or WhatsApp +91 98255 73657 with your order number.`,
   },
   {
     slug: 'returns',
     title: 'Returns & exchanges',
-    body: `We want you to wear and cherish your handcrafted Rangvanat pieces. If a ready-to-wear garment does not fit as expected, we are pleased to assist with an atelier size exchange or studio credit.
+    body: `We want every Rangvanat piece to reach you as described and fit into your wardrobe with confidence. Contact the studio before returning anything so we can confirm eligibility, the return address and the safest way to send the piece.
 
-## 7-day exchange window
-You may initiate a size exchange or studio return request within 7 calendar days from the date of courier delivery. Due to the limited-batch nature of handloom production, requests initiated after 7 days cannot be accepted.
+## Return and exchange period
+Start your request within the period stated on the product page, at checkout or in your order confirmation. If no period was shown, contact the studio promptly after delivery. A request is considered started when you send the order number and reason for return to rangvanat.official@gmail.com or +91 98255 73657.
 
-## Eligible and non-eligible items
-To preserve the craft integrity, exclusivity, and hygiene of our collections:
-- Eligible: Standard sized garments (XS to XXL) from our ready-to-wear catalog that are unworn, unwashed, unaltered, and intact with all original studio tags and fabric labels.
-- Non-eligible: Custom-tailored bespoke commissions, customized garment lengths or necklines, cut running fabric lengths, unstitched yardage, and pieces marked as final sale during seasonal archive edits.
+## What may be eligible
+A standard-size, ready-to-wear item may be considered for return or size exchange when it is unused, unwashed, unaltered and in saleable condition with its original tags and any included accessories. Approval also depends on the terms shown when you purchased the item and, for an exchange, availability of the requested replacement.
 
-## How to initiate an exchange
-To arrange an exchange:
-1. Contact our customer atelier at rangvanat.official@gmail.com or via WhatsApp at +91 98255 73657.
-2. Share your order number, the item name, and the replacement size required.
-3. Our concierge will confirm replacement availability and schedule reverse courier pickup from your address wherever reverse logistics is serviceable.
+## Items that may not be returnable
+Custom-sized, personalised, altered or made-to-order pieces are created for a specific request and may not be returnable for a change of mind. Cut fabric, unstitched material sold to a requested length, intimate items and products clearly marked final sale may also be excluded where the restriction was disclosed before purchase. These exclusions do not apply when an item is damaged, defective, incorrect or where applicable law provides a remedy.
 
-## Garment condition upon return
-Returned pieces undergo craft inspection upon arrival at our Bardoli atelier. Items must be returned in their original muslin wrap, folded neatly, without perfume, cosmetic marks, deodorants, or fabric snags. Garments failing inspection will be returned to the customer.
+## How to request a return or exchange
+1. Contact the studio with your order number, item name and the reason for the request.
+2. For a size exchange, include the replacement size you need. For damage or an incorrect item, include clear photographs of the item, labels and outer packaging.
+3. Wait for written approval and return instructions before sending the parcel. An unapproved parcel may be delayed, refused or sent to the wrong address.
+4. Pack the item securely and keep the courier receipt or tracking number until the request is complete.
 
-## Transit damage and atelier defects
-In the rare event that a package arrives with transit damage or a structural tailoring defect unrelated to natural handloom texture, contact us within 48 hours of delivery with clear photographs. We will arrange immediate complimentary collection and dispatch a replacement or issue a full refund.`,
+## Inspection
+Returned items are checked after they reach the studio. An item can be declined if it shows wear, washing, alteration, stains, fragrance, cosmetic marks, damage after delivery, missing tags or missing parts. We will contact you if the returned condition affects the requested resolution. A natural variation in a handcrafted textile is assessed against the product description and does not remove your rights if the item is genuinely defective or misdescribed.
+
+## Exchanges
+An exchange is completed only after the returned item passes inspection and the replacement is available. If the requested size or piece is unavailable, the studio will discuss an alternative, studio credit or refund as applicable. Any price difference or additional delivery charge will be confirmed before the replacement is sent.
+
+## Refunds
+When a refund is approved, it is issued to the original payment method where possible. For an order paid on delivery, the studio may request verified bank or payment details through a secure communication channel. Delivery charges and return costs are refundable only when required by law or when the return is caused by a damaged, defective or incorrect item. Processing by a bank or payment provider can take additional time after the studio initiates the refund.
+
+## Damaged, defective or incorrect items
+Photograph any visible parcel damage before opening it and contact the studio as soon as possible after delivery. Keep the item, tags and packaging while the concern is reviewed. Once verified, the studio will provide an appropriate remedy, which may include repair, replacement or refund, without limiting any remedy available under applicable law.`,
   },
   {
     slug: 'privacy',
     title: 'Privacy policy',
-    body: `Rangvanat values your trust and is committed to protecting your personal privacy. This policy outlines how we collect, handle and safeguard your information across our website and atelier services.
+    body: `Rangvanat Studio uses personal information to operate the website, respond to enquiries and fulfil orders. This policy explains what we collect, why we use it, when it may be shared and the choices available to you.
 
-## Information we collect
-When you browse our catalog, register an account, or complete a checkout request, we collect only the details essential to fulfilling your orders:
-- Contact details: Full name, delivery address, city, state, PIN code, email address, and phone number for courier tracking and dispatch notices.
-- Bespoke measurements: Bust, waist, hip, height, and fit notes provided voluntarily when requesting custom sizing.
-- Order history: Items ordered, sizes selected, transaction references, and communication history with our studio concierge. We never store payment card numbers, UPI PINs, or netbanking passwords on our servers.
+## Information you provide
+We collect information you choose to provide when you create an account, place an order, request custom sizing, contact the studio or ask for support. This can include:
+- Your name, email address, phone number and communication preferences.
+- Billing and delivery details, including address, city, state and PIN code.
+- Order information such as selected products, sizes, quantities and transaction references.
+- Measurements, fit notes and alteration requests for a custom-size piece.
+- Messages, photographs or other information you send while asking for assistance.
 
-## How we use your information
-Your personal data is used solely for purposeful atelier operations:
-- Processing, handcrafting, and delivering your clothing orders.
-- Sending transactional order confirmations, tracking links, and tax invoices via email and SMS/WhatsApp.
-- Responding to custom sizing inquiries, tailoring consultations, and customer assistance requests.
-- Improving garment patterns, size fits, and curation based on customer preferences.
+Please provide personal information only for yourself or when you have permission to provide it for another person.
 
-## Data sharing and third-party services
-We do not sell, rent, or trade your personal information to external marketers or advertising networks. Data is shared only with trusted operational partners under strict confidentiality:
-- Courier logistics partners (Blue Dart, Delhivery) to facilitate package delivery to your doorstep.
-- Payment gateway infrastructure (Razorpay) operating with 256-bit bank-grade tokenized encryption to securely process payments.
-- Transactional communication systems (Resend) to deliver order updates and private PDF receipts.
+## Information collected through the website
+The website may collect basic technical and usage information such as browser type, device information, IP address, pages visited, timestamps and error logs. Cookies or local storage may remember your shopping bag, account session and website preferences. You can limit cookies through your browser, but essential features may not work correctly without them.
 
-## Cookies and browsing preferences
-Our website uses essential session cookies to remember items in your shopping bag, preserve your wishlist across visits, and keep your customer account signed in securely. We do not deploy invasive third-party cross-site advertising cookies.
+## How we use information
+We use personal information to:
+- Process, confirm, prepare, deliver and support your orders.
+- Provide account, order-tracking, exchange, return and refund services.
+- Review measurements and communicate about custom or made-to-order pieces.
+- Send service messages such as order confirmations, dispatch updates and replies to enquiries.
+- Prevent misuse, protect the website and comply with accounting, tax or other legal obligations.
+- Understand and improve the website, products, sizing guidance and customer service.
 
-## Your rights and data requests
-You retain full control over your personal information. You can review and update your delivery addresses through your Account page at any time. To request a copy of your stored records, update your email, or request permanent deletion of your profile from our database, contact our privacy team at rangvanat.official@gmail.com.`,
+Promotional messages are sent only where permitted and can be stopped using the unsubscribe method in the message or by contacting the studio. Service messages about an active order may still be necessary.
+
+## Payments
+Use only the payment methods presented at checkout. Where an external payment service is enabled, it processes payment details under its own privacy and security terms and shares the transaction result needed to manage the order. Rangvanat Studio does not ask for your UPI PIN, card PIN, netbanking password or one-time password by email, phone or WhatsApp.
+
+## When information is shared
+We do not sell or rent personal information. We share only what is reasonably needed with service providers that help operate the store, such as delivery partners, payment services, website hosting, communications, accounting and technical support. Information may also be disclosed when required by law, to protect customers or the studio, in connection with a business reorganisation, or with your direction or consent.
+
+## Retention
+We keep personal information only for as long as it is needed for the purpose for which it was collected, including order support, returns, accounts, legal compliance, tax records, fraud prevention and dispute resolution. Retention periods can differ by record. Information is deleted, anonymised or securely archived when it is no longer required, subject to applicable legal obligations.
+
+## Security
+We use reasonable administrative and technical measures to protect personal information and limit access to people and providers who need it for their work. No website, transmission or storage system can be guaranteed completely secure. Keep your account credentials and private order access key confidential, and contact us if you believe an account or order has been accessed without permission.
+
+## Your choices and rights
+Depending on applicable law, you may ask to access, correct, update or delete personal information, withdraw consent, object to certain uses or request information about how it has been handled. Some records may need to be retained for legal or legitimate operational reasons. We may verify your identity before completing a request.
+
+## Contact and policy updates
+For a privacy question or request, email rangvanat.official@gmail.com or contact +91 98255 73657. We may update this policy when the website, studio services or legal requirements change. The version published on this page applies from the time it is posted.`,
   },
 ];
 
