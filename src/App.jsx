@@ -27,7 +27,7 @@ import ContentPage from './pages/ContentPage';
 import SecurityPage from './pages/SecurityPage';
 import AccountPage from './pages/AccountPage.jsx';
 
-function ManagedPage({slug,children}){const {settings}=useStore();return settings?.pages?.some(p=>p.slug===slug&&p.published!==false)?<ContentPage slug={slug}/>:children;}
+function ManagedPage({slug,children,navigate}){const {settings}=useStore();return settings?.pages?.some(p=>p.slug===slug&&p.published!==false)?<ContentPage slug={slug} navigate={navigate}/>:children;}
 
 // Parse query params or pathname into route object
 const parseRoute = () => {
@@ -102,7 +102,7 @@ export default function App() {
         <div className={`flex-grow ${['home', 'admin'].includes(route.page) ? '' : 'store-screen'} screen-${route.page}`}>
           {route.page === 'security' && <SecurityPage />}
           {route.page === 'admin' && <div className="merchant-ui"><Suspense fallback={<p>Loading merchant studio…</p>}><Admin /></Suspense></div>}
-          {route.page === 'content' && <ContentPage slug={route.id} />}
+          {route.page === 'content' && <ContentPage slug={route.id} navigate={navigate} />}
           {route.page === 'home' && <HomePage navigate={navigate} />}
 
           {(route.page === 'shop' || route.page === 'collections') && (
@@ -138,15 +138,15 @@ export default function App() {
             <OrderTrackingPage initialOrderNumber={route.orderNumber} navigate={navigate} />
           )}
 
-          {route.page === 'story' && <ManagedPage slug="about"><OurStoryPage navigate={navigate} /></ManagedPage>}
+          {route.page === 'story' && <ManagedPage slug="about" navigate={navigate}><OurStoryPage navigate={navigate} /></ManagedPage>}
 
-          {route.page === 'craft' && <ManagedPage slug="craft"><TheCraftPage initialStep={route.step} navigate={navigate} /></ManagedPage>}
+          {route.page === 'craft' && <ManagedPage slug="craft" navigate={navigate}><TheCraftPage initialStep={route.step} navigate={navigate} /></ManagedPage>}
 
-          {route.page === 'journal' && <ManagedPage slug="journal"><JournalPage navigate={navigate} /></ManagedPage>}
+          {route.page === 'journal' && <ManagedPage slug="journal" navigate={navigate}><JournalPage navigate={navigate} /></ManagedPage>}
 
           {route.page === 'contact' && <ContactPage initialTopic={route.topic} navigate={navigate} />}
 
-          {route.page === 'faq' && <ManagedPage slug="faq"><FAQPage navigate={navigate} /></ManagedPage>}
+          {route.page === 'faq' && <ManagedPage slug="faq" navigate={navigate}><FAQPage navigate={navigate} /></ManagedPage>}
 
           {route.page === 'account' && <AccountPage initialTab={route.tab} navigate={navigate} />}
 

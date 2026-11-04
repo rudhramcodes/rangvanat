@@ -153,15 +153,15 @@ export default function Footer({ navigate }) {
               <li>
                 <button
                   onClick={() => handleNav({ page: 'content', id: 'shipping' })}
-                  className="hover:text-[var(--color-ink)] transition-colors"
+                  className="hover:text-[var(--color-ink)] transition-colors cursor-pointer"
                 >
-                  Shipping &amp; Customs
+                  Shipping &amp; Delivery
                 </button>
               </li>
               <li>
                 <button
                   onClick={() => handleNav({ page: 'content', id: 'returns' })}
-                  className="hover:text-[var(--color-ink)] transition-colors"
+                  className="hover:text-[var(--color-ink)] transition-colors cursor-pointer"
                 >
                   Returns &amp; Exchanges
                 </button>
@@ -169,9 +169,17 @@ export default function Footer({ navigate }) {
               <li>
                 <button
                   onClick={() => handleNav({ page: 'content', id: 'terms' })}
-                  className="hover:text-[var(--color-ink)] transition-colors"
+                  className="hover:text-[var(--color-ink)] transition-colors cursor-pointer"
                 >
-                  Terms &amp; Privacy
+                  Terms of Service
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => handleNav({ page: 'content', id: 'privacy' })}
+                  className="hover:text-[var(--color-ink)] transition-colors cursor-pointer"
+                >
+                  Privacy Policy
                 </button>
               </li>
             </ul>

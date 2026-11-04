@@ -17,6 +17,7 @@ import {
   Check,
 } from 'lucide-react';
 import ProductCard from '../components/ProductCard.jsx';
+import Accordion from '../components/Accordion.jsx';
 import { api } from '../api/client.js';
 import { useStore } from '../context/store.js';
 
@@ -99,9 +100,6 @@ export default function ProductDetailPage({ productId, navigate }) {
   const [pincode, setPincode] = useState('');
   const [deliveryResult, setDeliveryResult] = useState(null);
   const [pincodeLoading, setPincodeLoading] = useState(false);
-
-  // Accordion state
-  const [openAccordion, setOpenAccordion] = useState('details');
 
   const sizeSelectorRef = useRef(null);
 
@@ -600,60 +598,50 @@ export default function ProductDetailPage({ productId, navigate }) {
             </div>
 
             {/* Accordion Tabs (§10: Details, Fabric & Care, Shipping, Returns) */}
-            <div className="divide-y divide-[var(--color-line)] border-t border-[var(--color-line)] pt-2 text-sm">
-              {/* Accordion 1: Craft & Artisan Story */}
-              <div className="py-3">
-                <button
-                  type="button"
-                  onClick={() => setOpenAccordion((prev) => (prev === 'story' ? '' : 'story'))}
-                  className="w-full flex items-center justify-between text-left font-semibold text-[var(--color-ink)] cursor-pointer"
-                >
-                  <span>Artisan &amp; Handloom Heritage</span>
-                  {openAccordion === 'story' ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                </button>
-                {openAccordion === 'story' && (
-                  <div className="mt-2 text-xs text-[var(--color-muted)] leading-relaxed font-body animate-fade-in">
-                    {product.heritageCraftStory || 'Woven on pit looms by master artisans in Bardoli, Gujarat. Each thread is spun on amber charkhas preserving centuries of pure Gandhian handloom tradition.'}
-                  </div>
-                )}
-              </div>
-
-              {/* Accordion 2: Fabric & Care */}
-              <div className="py-3">
-                <button
-                  type="button"
-                  onClick={() => setOpenAccordion((prev) => (prev === 'care' ? '' : 'care'))}
-                  className="w-full flex items-center justify-between text-left font-semibold text-[var(--color-ink)] cursor-pointer"
-                >
-                  <span>Fabric &amp; Wash Care</span>
-                  {openAccordion === 'care' ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                </button>
-                {openAccordion === 'care' && (
-                  <div className="mt-2 text-xs text-[var(--color-muted)] leading-relaxed font-body animate-fade-in space-y-1">
-                    <p>• <strong>Fabric:</strong> {product.fabric || '100% Organic Handspun Khadi Cotton'}</p>
-                    <p>• <strong>Care:</strong> {product.washCare || 'Dry clean recommended. Or hand-wash in cold water with gentle reetha liquid. Do not wring or bleach. Dry inside out in shade.'}</p>
-                  </div>
-                )}
-              </div>
-
-              {/* Accordion 3: Shipping & Returns */}
-              <div className="py-3">
-                <button
-                  type="button"
-                  onClick={() => setOpenAccordion((prev) => (prev === 'shipping' ? '' : 'shipping'))}
-                  className="w-full flex items-center justify-between text-left font-semibold text-[var(--color-ink)] cursor-pointer"
-                >
-                  <span>Complimentary Shipping &amp; Returns</span>
-                  {openAccordion === 'shipping' ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                </button>
-                {openAccordion === 'shipping' && (
-                  <div className="mt-2 text-xs text-[var(--color-muted)] leading-relaxed font-body animate-fade-in space-y-1">
-                    <p>• Complimentary insured delivery on orders above ₹5,000 across India.</p>
-                    <p>• Standard courier timeline: 5–7 business days. Made-to-order pieces require 10–14 days of weaving time.</p>
-                    <p>• 7-day atelier exchange policy for size adjustments or defects.</p>
-                  </div>
-                )}
-              </div>
+            <div className="pt-2 text-sm">
+              <Accordion
+                size="sm"
+                defaultOpenId="story"
+                items={[
+                  {
+                    id: 'story',
+                    question: 'Artisan & Handloom Heritage',
+                    answer:
+                      product.heritageCraftStory ||
+                      'Woven on pit looms by master artisans in Bardoli, Gujarat. Each thread is spun on amber charkhas preserving centuries of pure Gandhian handloom tradition.',
+                  },
+                  {
+                    id: 'care',
+                    question: 'Fabric & Wash Care',
+                    answer: (
+                      <div className="space-y-1 text-xs">
+                        <p>
+                          • <strong>Fabric:</strong> {product.fabric || '100% Organic Handspun Khadi Cotton'}
+                        </p>
+                        <p>
+                          • <strong>Care:</strong>{' '}
+                          {product.washCare ||
+                            'Dry clean recommended. Or hand-wash in cold water with gentle reetha liquid. Do not wring or bleach. Dry inside out in shade.'}
+                        </p>
+                      </div>
+                    ),
+                  },
+                  {
+                    id: 'shipping',
+                    question: 'Complimentary Shipping & Returns',
+                    answer: (
+                      <div className="space-y-1 text-xs">
+                        <p>• Complimentary insured delivery on orders above ₹5,000 across India.</p>
+                        <p>
+                          • Standard courier timeline: 5–7 business days. Made-to-order pieces require 10–14 days of
+                          weaving time.
+                        </p>
+                        <p>• 7-day atelier exchange policy for size adjustments or defects.</p>
+                      </div>
+                    ),
+                  },
+                ]}
+              />
             </div>
           </div>
         </div>
