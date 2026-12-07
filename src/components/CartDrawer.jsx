@@ -24,8 +24,8 @@ export default function CartDrawer({ navigate }) {
   const [couponLoading, setCouponLoading] = useState(false);
   const [couponDiscount, setCouponDiscount] = useState(0);
 
-  const SHIPPING_THRESHOLD = settings?.freeShippingThreshold || 5000;
-  const progressPercent = Math.min(100, Math.round((subtotal / SHIPPING_THRESHOLD) * 100));
+  const SHIPPING_THRESHOLD = settings?.freeShippingThreshold ?? 0;
+  const progressPercent = SHIPPING_THRESHOLD ? Math.min(100, Math.round((subtotal / SHIPPING_THRESHOLD) * 100)) : 100;
   const diffToFreeShipping = Math.max(0, SHIPPING_THRESHOLD - subtotal);
 
   const handleApplyCoupon = async (e) => {

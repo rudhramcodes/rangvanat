@@ -67,7 +67,7 @@ const SIZE_CHART = [
 ];
 
 export default function ProductDetailPage({ productId, navigate }) {
-  const { addToCart, toggleWishlist, isInWishlist, addToast } = useStore();
+  const { addToCart, toggleWishlist, isInWishlist, addToast, settings } = useStore();
 
   const [product, setProduct] = useState(null);
   const [related, setRelated] = useState([]);
@@ -631,7 +631,9 @@ export default function ProductDetailPage({ productId, navigate }) {
                     question: 'Complimentary Shipping & Returns',
                     answer: (
                       <div className="space-y-1 text-xs">
-                        <p>• Complimentary insured delivery on orders above ₹5,000 across India.</p>
+                        {settings?.freeShippingThreshold > 0 && (
+                          <p>• Complimentary insured delivery on orders above ₹{settings.freeShippingThreshold.toLocaleString('en-IN')} across India.</p>
+                        )}
                         <p>
                           • Standard courier timeline: 5–7 business days. Made-to-order pieces require 10–14 days of
                           weaving time.

@@ -1,10 +1,10 @@
 import Pagination from "../components/Pagination";
-"use client";
 import { ArrowUpRight, ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
 
 import { api, json, money } from "./api";
 import type { Product, Collection, Coupon, Settings, Order } from "./types";
+import "./admin.css";
 import {
   ProductEditor,
   CollectionEditor,
@@ -238,7 +238,7 @@ export function Admin() {
             </button>
           ))}
         </nav></details>
-        <a href="/" target="_blank">
+        <a href="/" target="_blank" rel="noopener" aria-label="View storefront (opens in a new tab)">
           View storefront{" "}
           <ArrowUpRight className="inline-icon" aria-hidden="true" />
         </a>
@@ -361,7 +361,7 @@ export function Admin() {
             token={token}
             busy={busy}
           />
-        )}{" "}
+        )}
         {editing !== undefined && (
           <div className="admin-editor" ref={editor} tabIndex={-1}>
             <button className="text-link" onClick={() => setEditing(undefined)}>
@@ -377,7 +377,7 @@ export function Admin() {
                 token={token}
                 busy={busy}
               />
-            )}{" "}
+            )}
             {tab === "collections" && (
               <CollectionEditor
                 key={editing?._id || "new"}
@@ -386,7 +386,7 @@ export function Admin() {
                 token={token}
                 busy={busy}
               />
-            )}{" "}
+            )}
             {tab === "coupons" && (
               <CouponEditor
                 key={editing?._id || "new"}
@@ -394,7 +394,7 @@ export function Admin() {
                 save={save}
                 busy={busy}
               />
-            )}{" "}
+            )}
             {tab === "orders" && editing && (
               <OrderEditor
                 key={editing._id}
@@ -413,7 +413,7 @@ export function Admin() {
                 type="search"
                 value={search}
                 onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-                placeholder={`Search ${tab} by name, reference or details`}
+                placeholder={`Search ${tab} by name, reference or details…`}
               />
             </label>
             {!rows.length && !loading ? (
@@ -432,7 +432,7 @@ export function Admin() {
                     <article className="admin-list-row" key={r._id}>
                       <div className="admin-record">
                         {"images" in r && r.images[0] && (
-                          <img src={r.images[0].url} alt="" />
+                          <img src={r.images[0].url} alt="" width={64} height={80} loading="lazy" decoding="async" />
                         )}
                         <strong className="admin-record-title">{label(r)}</strong>
                         {"price" in r && (
@@ -463,7 +463,7 @@ export function Admin() {
                           typeof r.createdAt === "string" && (
                             <p>
                               Received{" "}
-                              {new Date(r.createdAt).toLocaleString()}
+                              {new Date(r.createdAt).toLocaleString("en-IN")}
                             </p>
                           )}
                         {"productRef" in r && typeof r.productRef === "string" && r.productRef && (
@@ -482,6 +482,7 @@ export function Admin() {
                         <div className="inline">
                           <button
                             className="button secondary"
+                            aria-label={`Edit ${label(r)}`}
                             onClick={() => setEditing(r)}
                           >
                             Edit
@@ -489,6 +490,7 @@ export function Admin() {
                           {tab === "products" && "price" in r && (
                             <button
                               className="button secondary"
+                              aria-label={`${r.salesPaused ? "Resume" : "Pause"} orders for ${label(r)}`}
                               disabled={busy}
                               onClick={async () => {
                                 setBusy(true);
@@ -507,8 +509,8 @@ export function Admin() {
                                   );
                                   setStatus(
                                     r.salesPaused
-                                      ? "Orders resumed."
-                                      : "Orders paused; stock preserved.",
+                                      ? `Orders resumed for ${label(r)}.`
+                                      : `Orders paused for ${label(r)}; stock kept.`,
                                   );
                                   await load();
                                 } catch (e) {
@@ -533,7 +535,7 @@ export function Admin() {
                                       Authorization: `Bearer ${token}`,
                                     },
                                   });
-                                  setStatus("Archived.");
+                                  setStatus(`${label(r)} archived.`);
                                   await load();
                                 } catch (e) {
                                   setError((e as Error).message);
@@ -542,6 +544,7 @@ export function Admin() {
                                 }
                               }}
                               disabled={busy}
+                              aria-label={`Archive ${label(r)}`}
                             >
                               Archive
                             </button>

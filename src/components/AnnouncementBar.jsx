@@ -2,7 +2,7 @@ import { useStore } from '../context/store';
 
 export default function AnnouncementBar() {
   const { settings } = useStore();
-  const message = settings?.demoMode ? "Demo store · Sample prices, stock & reference photos · Orders & payments disabled" : settings?.announcement || "Complimentary Handloom Gift Box on orders above ₹5,000 | Worldwide Insured Shipping";
+  const message = settings?.demoMode ? "Demo store · Sample prices, stock & reference photos · Orders & payments disabled" : settings?.announcement || (settings?.freeShippingThreshold ? `Complimentary insured shipping across India on orders above ₹${settings.freeShippingThreshold.toLocaleString('en-IN')}` : "Handwoven in Bardoli, Gujarat");
 
   return (
     <div

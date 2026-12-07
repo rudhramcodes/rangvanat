@@ -100,7 +100,7 @@ export default function CheckoutPage({ navigate, onOrderComplete }) {
   const [quote, setQuote] = useState(null);
 
   const subtotal = quote?.subtotal ?? cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const shippingFee = quote?.shippingFee ?? (subtotal >= 5000 ? 0 : 250);
+  const shippingFee = quote?.shippingFee ?? (subtotal >= (settings?.freeShippingThreshold ?? 0) ? 0 : (settings?.shippingFee ?? 0));
   const discountAmount = quote?.discountAmount ?? 0;
   const grandTotal = quote?.totalAmount ?? Math.max(0, subtotal - discountAmount + shippingFee);
 

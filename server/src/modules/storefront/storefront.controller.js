@@ -58,6 +58,7 @@ export const subscribeNewsletter = async (req, res, next) => {
 };
 
 import { sendEnquiryEmails } from "./enquiry.email.js";
+import { getSettings } from "../settings/settings.model.js";
 
 export const submitEnquiry = async (req, res, next) => {
   try {
@@ -106,7 +107,8 @@ export const submitEnquiry = async (req, res, next) => {
   }
 };
 
-export const getStoreStats = async (req, res) => {
+export const getStoreStats = async (req, res, next) => {
+  try {
   res.json({
     success: true,
     data: {
@@ -114,7 +116,10 @@ export const getStoreStats = async (req, res) => {
       generations: "3",
       craftType: "100% Handloom",
       cluster: "1 Village Cluster (Bardoli)",
-      shippingThreshold: 15000,
+      shippingThreshold: (await getSettings()).freeShippingThreshold,
     },
   });
+  } catch (err) {
+    next(err);
+  }
 };

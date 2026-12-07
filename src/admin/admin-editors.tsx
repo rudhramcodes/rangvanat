@@ -1,4 +1,3 @@
-"use client";
 import { Dropdown } from "./ui/dropdown";
 import { useState } from "react";
 import type {
@@ -17,12 +16,16 @@ export function Field({
   onChange,
   type = "text",
   required = false,
+  step,
+  min,
 }: {
   label: string;
   value: string | number;
   onChange: (value: string) => void;
   type?: string;
   required?: boolean;
+  step?: string;
+  min?: string;
 }) {
   return (
     <label>
@@ -44,6 +47,7 @@ export function Field({
                   "Coupon code": "e.g. WELCOME10",
                   "Collection ID (permanent slug)": "e.g. flora",
                   "Menu path": "e.g. /products",
+                  "Link path": "e.g. /products",
                   "Menu label": "e.g. Shop the collection",
                 } as Record<string, string>
               )[label] ||
@@ -55,7 +59,17 @@ export function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required}
-        step={type === "number" ? "0.01" : undefined}
+        step={step ?? (type === "number" ? "0.01" : undefined)}
+        min={min}
+        inputMode={
+          type === "number"
+            ? step === "1"
+              ? "numeric"
+              : "decimal"
+            : label.toLowerCase().includes("url")
+              ? "url"
+              : undefined
+        }
       />
     </label>
   );
@@ -148,7 +162,7 @@ export function Upload({
         />
       </label>
       <p className="muted">
-        JPEG, PNG or WebP · up to 8 MB · requires configured Cloudinary
+        JPEG, PNG or WebP, up to 8 MB.
       </p>
       {busy && <p role="status">Uploading…</p>}
       {error && (
@@ -243,6 +257,7 @@ export function ProductEditor({
         <Field
           label="Price (INR)"
           type="number"
+          min="0"
           value={p.price}
           required
           onChange={(v) => update("price", Number(v))}
@@ -250,6 +265,7 @@ export function ProductEditor({
         <Field
           label="Compare-at price (optional)"
           type="number"
+          min="0"
           value={p.compareAtPrice ?? ""}
           onChange={(v) =>
             update("compareAtPrice", v === "" ? null : Number(v))
@@ -268,6 +284,8 @@ export function ProductEditor({
         <Field
           label="Making time in days"
           type="number"
+          step="1"
+          min="0"
           value={p.leadTimeDays}
           onChange={(v) => update("leadTimeDays", Number(v))}
         />
@@ -309,6 +327,8 @@ export function ProductEditor({
                 }
                 value={v[k]}
                 type={k === "stock" || k === "priceDelta" ? "number" : "text"}
+                step={k === "stock" ? "1" : undefined}
+                min={k === "stock" ? "0" : undefined}
                 required
                 onChange={(value) =>
                   update(
@@ -332,6 +352,7 @@ export function ProductEditor({
               type="button"
               className="text-link"
               disabled={p.variants.length === 1}
+              aria-label={`Remove size ${v.size || i + 1}`}
               onClick={() =>
                 update(
                   "variants",
@@ -397,11 +418,13 @@ export function ProductEditor({
                 }
               }}
               disabled={i === 0}
+              aria-label={`Move image ${i + 1} up`}
             >
               Move up
             </button>
             <button
               type="button"
+              aria-label={`Remove image ${i + 1}`}
               onClick={() =>
                 update(
                   "images",
@@ -522,6 +545,8 @@ export function CollectionEditor({
       <Field
         label="Display order"
         type="number"
+        step="1"
+        min="0"
         value={c.displayOrder}
         onChange={(v) => setC({ ...c, displayOrder: Number(v) })}
       />
@@ -531,7 +556,7 @@ export function CollectionEditor({
         onChange={(v) => setC({ ...c, isActive: v })}
       />
       <button className="button admin-save" disabled={busy}>
-        Save collection
+        {busy ? "Saving…" : "Save collection"}
       </button>
     </form>
   );
@@ -605,6 +630,8 @@ export function CouponEditor({
             }[k]
           }
           type="number"
+          step={k === "usageLimit" ? "1" : undefined}
+          min="0"
           value={c[k] ?? ""}
           onChange={(v) =>
             setC({
@@ -623,14 +650,14 @@ export function CouponEditor({
         value={c.expiryDate.slice(0, 10)}
         onChange={(v) => setC({ ...c, expiryDate: `${v}T23:59:59.999Z` })}
       />
-      <p>Used {c.timesUsed} times</p>
+      <p>Used {c.timesUsed} {c.timesUsed === 1 ? "time" : "times"}</p>
       <Check
         label="Active"
         value={c.isActive}
         onChange={(v) => setC({ ...c, isActive: v })}
       />
       <button className="button admin-save" disabled={busy}>
-        Save coupon
+        {busy ? "Saving…" : "Save coupon"}
       </button>
     </form>
   );
@@ -704,7 +731,7 @@ export function OrderEditor({
       <Field label="Tracking number" value={tracking} onChange={setTracking} />
       <Textarea label="Internal notes" value={notes} onChange={setNotes} />
       <button className="button admin-save" disabled={busy}>
-        Save fulfillment
+        {busy ? "Saving…" : "Save fulfillment"}
       </button>
     </form>
   );
@@ -748,7 +775,7 @@ export function SettingsEditor({
             onChange={(e) => setS({ ...s, demoMode: e.target.checked })} />
           Demo mode — disable order placement
         </label>
-        <p>When checked, customers can browse but cannot place orders. Uncheck and save to enable Cash on Delivery orders. Online payments remain unavailable.</p>
+        <p>When checked, customers can browse but cannot place orders. Uncheck and save to accept orders. Cash on Delivery is always offered; online payment by Razorpay appears at checkout once the Razorpay keys are set on the server.</p>
         <button type="submit" className="button" disabled={busy}>{busy ? "Saving…" : "Save store mode"}</button>
       </section>
       <nav className="settings-jump" aria-label="Settings sections"><a href="#settings-identity">Store identity & content</a><a href="#settings-shipping">Shipping & inventory rules</a><a href="#settings-navigation">Navigation links</a><a href="#settings-homepage">Homepage sections</a><a href="#settings-policies">Pages & policies</a></nav><section className="settings-section" id="settings-identity"><h2>Store identity & content</h2>
@@ -789,6 +816,7 @@ export function SettingsEditor({
                 instagram: "Instagram URL",
               }[k]
             }
+            type={k === "contactEmail" ? "email" : k === "phone" ? "tel" : "text"}
             value={s[k]}
             onChange={(v) => setS({ ...s, [k]: v })}
           />
@@ -832,6 +860,8 @@ export function SettingsEditor({
               }[k]
             }
             type="number"
+            step={k === "deliveryDays" || k === "lowStockThreshold" ? "1" : undefined}
+            min="0"
             value={s[k]}
             onChange={(v) => setS({ ...s, [k]: Number(v) })}
           />
@@ -873,6 +903,7 @@ export function SettingsEditor({
           <button
             type="button"
             className="text-link"
+            aria-label={`Remove menu item ${i + 1}`}
             onClick={() =>
               setS({ ...s, navigation: s.navigation.filter((_, n) => n !== i) })
             }
@@ -899,10 +930,16 @@ export function SettingsEditor({
       {s.sections.map((section, i) => (
         <fieldset key={i}>
           <legend>Section {i + 1}</legend>
-          {(["title", "body", "image", "href"] as const).map((k) => (
+          {(["title", "image", "href"] as const).map((k) => (
             <Field
               key={k}
-              label={k}
+              label={
+                {
+                  title: "Section heading",
+                  image: "Image URL",
+                  href: "Link path",
+                }[k]
+              }
               value={section[k]}
               onChange={(v) =>
                 setS({
@@ -914,6 +951,18 @@ export function SettingsEditor({
               }
             />
           ))}
+          <Textarea
+            label="Section text"
+            value={section.body}
+            onChange={(v) =>
+              setS({
+                ...s,
+                sections: s.sections.map((r, n) =>
+                  n === i ? { ...r, body: v } : r,
+                ),
+              })
+            }
+          />
           <Check
             label="Visible"
             value={section.enabled}
@@ -930,6 +979,7 @@ export function SettingsEditor({
             <button
               type="button"
               disabled={i === 0}
+              aria-label={`Move section ${i + 1} up`}
               onClick={() => {
                 const sections = [...s.sections];
                 [sections[i - 1], sections[i]] = [sections[i], sections[i - 1]];
@@ -940,6 +990,7 @@ export function SettingsEditor({
             </button>
             <button
               type="button"
+              aria-label={`Remove section ${i + 1}`}
               onClick={() =>
                 setS({ ...s, sections: s.sections.filter((_, n) => n !== i) })
               }
@@ -1022,6 +1073,7 @@ export function SettingsEditor({
           <button
             type="button"
             className="text-link"
+            aria-label={`Remove page ${page.title || i + 1}`}
             onClick={() =>
               setS({ ...s, pages: s.pages.filter((_, n) => n !== i) })
             }

@@ -20,7 +20,6 @@ import JournalPage from './pages/JournalPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
 import FAQPage from './pages/FAQPage.jsx';
 const Admin=lazy(()=>import('./admin/admin').then(m=>({default:m.Admin})));
-import './admin/admin.css';
 import './pages/screens.css';
 import {useStore} from './context/store';
 import ContentPage from './pages/ContentPage';
