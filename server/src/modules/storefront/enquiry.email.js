@@ -7,7 +7,16 @@ const INK = "#1e3324";
 const CREAM = "#f4f1ea";
 const MAROON = "#8a3324";
 
-export async function sendEnquiryEmails(enquiry) {
+export const escapeHtml = (v) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+export async function sendEnquiryEmails(raw) {
+  // Visitor input must never become markup in mail sent from the store's domain.
+  const enquiry = Object.fromEntries(
+    ["name", "email", "phone", "topic", "productRef", "message"].map((k) => [k, escapeHtml(raw[k])]),
+  );
+  enquiry._id = raw._id;
+  enquiry.createdAt = raw.createdAt;
   if (!env.RESEND_API_KEY) return false;
   const settings = await getSettings();
   const to = settings.contactEmail || env.STORE_EMAIL;
@@ -19,7 +28,7 @@ export async function sendEnquiryEmails(enquiry) {
   if (EnquiryModel) {
     const since = new Date(Date.now() - 30 * 60 * 1000);
     const recent = await EnquiryModel.countDocuments({
-      email: enquiry.email.toLowerCase().trim(),
+      email: String(raw.email).toLowerCase().trim(),
       _id: { $ne: enquiry._id },
       createdAt: { $gte: since },
     });
@@ -55,10 +64,10 @@ export async function sendEnquiryEmails(enquiry) {
   <div style="background:${CREAM};padding:24px;font-family:Georgia,'Times New Roman',serif;color:${INK}">
     <div style="max-width:560px;margin:0 auto;background:#ffffff;padding:32px">
       <p style="letter-spacing:.18em;font-size:11px;text-transform:uppercase;color:${MAROON};margin:0">Rangvanat · Bardoli, Gujarat</p>
-      <h1 style="font-size:22px;margin:8px 0 4px">Thank you, ${enquiry.name.split(" ")[0]}</h1>
+      <h1 style="font-size:22px;margin:8px 0 4px">Thank you for writing to us</h1>
       <hr style="border:none;border-top:1px solid #d8d5cc;margin:16px 0" />
       <p style="font-size:14px;line-height:1.8">
-        Your note about <em>${enquiry.topic || "your enquiry"}</em> has reached our weavers and stylists. Someone from the studio will reply within one working day (Monday to Saturday, 10:00&nbsp;AM – 7:00&nbsp;PM IST).
+        Your note has reached our weavers and stylists. Someone from the studio will reply within one working day (Monday to Saturday, 10:00&nbsp;AM – 7:00&nbsp;PM IST).
       </p>
       <p style="font-size:14px;line-height:1.8">In the meantime, the product pages list fabric, sizes and making details for each piece — and you are always welcome to ask about custom measurements.</p>
       <p style="font-size:12px;color:#77746c;margin-top:24px">Do not reply to this automated note; we will write to you from the studio directly.</p>
@@ -70,13 +79,13 @@ export async function sendEnquiryEmails(enquiry) {
     await resend.emails.send({
       from: env.STORE_EMAIL,
       to,
-      replyTo: enquiry.email,
-      subject: `New enquiry: ${enquiry.name} — ${enquiry.topic || "General Enquiry"}`,
+      replyTo: raw.email,
+      subject: `New enquiry: ${raw.name} — ${raw.topic || "General Enquiry"}`,
       html: studioHtml,
     });
     await resend.emails.send({
       from: env.STORE_EMAIL,
-      to: enquiry.email,
+      to: raw.email,
       subject: "We received your note — Rangvanat",
       html: customerHtml,
     });

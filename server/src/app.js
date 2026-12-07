@@ -64,6 +64,7 @@ app.get(
     s.pages = s.pages.filter((p) => p.published);
     delete s._id;
     delete s.__v;
+    s.onlinePayments = Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET);
     ok(res, s);
   }),
 );

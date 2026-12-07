@@ -543,12 +543,66 @@ test('failed order insert rolls back inventory and coupon redemption', async (t)
   assert.equal((await Coupon.findOne({code:'ROLLBACK'})).timesUsed,0);
 });
 
-test('deferred online payment endpoints never create or mark orders paid', async () => {
+test('online payment endpoints stay off until Razorpay keys are configured', async () => {
+  const { env } = await import('../src/config/env.js');
+  Object.assign(env, {RAZORPAY_KEY_ID:'', RAZORPAY_KEY_SECRET:'', RAZORPAY_WEBHOOK_SECRET:''});
   const k=key();
   assert.equal((await request('/orders', {...payload(),paymentGateway:'razorpay'}, {headers:{'Idempotency-Key':k}})).status,503);
   assert.equal(await Order.countDocuments({idempotencyKey:k}),0);
-  for(const path of ['/orders/anything/pay/razorpay','/orders/anything/pay/razorpay/verify','/orders/webhook/razorpay'])
+  for(const path of ['/orders/anything/pay/razorpay','/orders/anything/pay/razorpay/verify'])
     assert.equal((await request(path,{razorpay_order_id:'order_mock_forged',event:'payment.captured'})).status,503);
+  assert.equal((await request('/orders/webhook/razorpay',{event:'payment.captured'})).status,400);
+});
+
+test('Razorpay: private access, one gateway order, signature-verified and idempotent payment', async (t) => {
+  const { env } = await import('../src/config/env.js');
+  const { createHmac } = await import('node:crypto');
+  Object.assign(env, {RAZORPAY_KEY_ID:'rzp_test_key', RAZORPAY_KEY_SECRET:'test-secret', RAZORPAY_WEBHOOK_SECRET:'hook-secret'});
+  t.after(() => Object.assign(env, {RAZORPAY_KEY_ID:'', RAZORPAY_KEY_SECRET:'', RAZORPAY_WEBHOOK_SECRET:''}));
+  const realFetch = globalThis.fetch; let gatewayCalls = 0, n = 0;
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (!String(url).startsWith('https://api.razorpay.com/')) return realFetch(url, init);
+    gatewayCalls++;
+    return new Response(JSON.stringify({id:`order_TEST${++n}`, amount: JSON.parse(init.body).amount}), {status:200});
+  });
+  const created = await request('/orders', {...payload(), paymentGateway:'razorpay'}, {headers:{'Idempotency-Key':key()}});
+  assert.equal(created.status, 201);
+  const o = created.data.data, headers = {'X-Order-Token': o.accessToken}, path = `/orders/${o.orderNumber}/pay/razorpay`;
+  assert.equal((await request(path, {})).status, 404);
+  const [a, b] = await Promise.all([request(path, {}, {headers}), request(path, {}, {headers})]);
+  assert.equal(a.status, 200);
+  assert.equal(a.data.data.razorpayOrderId, b.data.data.razorpayOrderId);
+  assert.equal(a.data.data.amount, Math.round(o.financials.totalAmount * 100));
+  assert.equal((await request(path, {}, {headers})).data.data.razorpayOrderId, a.data.data.razorpayOrderId);
+  const rzOrder = a.data.data.razorpayOrderId, sig = (s) => createHmac('sha256','test-secret').update(s).digest('hex');
+  const verify = `${path}/verify`;
+  assert.equal((await request(verify, {razorpay_order_id:rzOrder, razorpay_payment_id:'pay_1', razorpay_signature:'0'.repeat(64)}, {headers})).status, 400);
+  assert.equal((await request(verify, {razorpay_order_id:'order_other', razorpay_payment_id:'pay_1', razorpay_signature:sig('order_other|pay_1')}, {headers})).status, 400);
+  assert.equal((await Order.findOne({orderNumber:o.orderNumber})).payment.status, 'pending');
+  const good = {razorpay_order_id:rzOrder, razorpay_payment_id:'pay_1', razorpay_signature:sig(`${rzOrder}|pay_1`)};
+  for (const r of await Promise.all([request(verify, good, {headers}), request(verify, good, {headers})])) {
+    assert.equal(r.status, 200);
+    assert.equal(r.data.data.paymentStatus, 'paid');
+    assert.equal(r.data.data.fulfillmentStatus, 'in_stitching');
+  }
+  const paid = await Order.findOne({orderNumber:o.orderNumber});
+  assert.equal(paid.payment.transactionId, 'pay_1');
+  assert.ok(gatewayCalls <= 2);
+  assert.equal((await request(path, {}, {headers})).status, 409);
+  assert.equal((await request(`/orders/${o.orderNumber}/pay/cod`, {}, {headers})).status, 409);
+
+  // Webhook: forged signatures and wrong amounts never mark an order paid.
+  const c2 = (await request('/orders', {...payload(), paymentGateway:'razorpay'}, {headers:{'Idempotency-Key':key()}})).data.data;
+  const rz2 = (await request(`/orders/${c2.orderNumber}/pay/razorpay`, {}, {headers:{'X-Order-Token':c2.accessToken}})).data.data;
+  const hook = (amount) => ({event:'payment.captured', payload:{payment:{entity:{id:'pay_hook', order_id:rz2.razorpayOrderId, amount, currency:'INR'}}}});
+  const hsig = (b) => createHmac('sha256','hook-secret').update(JSON.stringify(b)).digest('hex');
+  assert.equal((await request('/orders/webhook/razorpay', hook(rz2.amount), {headers:{'X-Razorpay-Signature':'bad'}})).status, 400);
+  assert.equal((await request('/orders/webhook/razorpay', hook(1), {headers:{'X-Razorpay-Signature':hsig(hook(1))}})).status, 200);
+  assert.equal((await Order.findOne({orderNumber:c2.orderNumber})).payment.status, 'pending');
+  assert.equal((await request('/orders/webhook/razorpay', hook(rz2.amount), {headers:{'X-Razorpay-Signature':hsig(hook(rz2.amount))}})).status, 200);
+  const hooked = await Order.findOne({orderNumber:c2.orderNumber});
+  assert.equal(hooked.payment.status, 'paid');
+  assert.equal(hooked.fulfillment.status, 'in_stitching');
 });
 
 test('COD accepts only the owning active account and checkout retries preserve ownership', async () => {
@@ -650,4 +704,14 @@ test('expired checkout retry returns a recoverable code without reserving again'
   const retry=await request('/orders',body,{headers:{'Idempotency-Key':k}});
   assert.equal(retry.status,409);assert.equal(retry.data.code,'CHECKOUT_EXPIRED');
   assert.equal(await Order.countDocuments({idempotencyKey:k}),1);
+});
+
+test('Google sign-in endpoint is removed', async () => {
+  assert.equal((await request('/auth/google', {credential:'forged.token.value'})).status, 404);
+});
+
+test('enquiry email fields are HTML-escaped', async () => {
+  const { escapeHtml } = await import('../src/modules/storefront/enquiry.email.js');
+  assert.equal(escapeHtml(`<a href="x">'&'</a>`), '&lt;a href=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/a&gt;');
+  assert.equal(escapeHtml(undefined), '');
 });

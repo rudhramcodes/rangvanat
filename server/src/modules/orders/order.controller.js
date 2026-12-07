@@ -12,6 +12,7 @@ import { Product } from "../products/product.model.js";
 import { Coupon } from "../coupons/coupon.model.js";
 import { Customer } from "../auth/customer.model.js";
 import { quoteCart } from "./quote.js";
+import { razorpayEnabled } from "./payment.controller.js";
 import { emailAcknowledgement } from "./email.js";
 import { env } from "../../config/env.js";
 import { fail, text, email } from "../../utils/validate.js";
@@ -62,7 +63,7 @@ export const createOrder = async (req, res, next) => {
     const gateway = req.body.paymentGateway ?? "none";
     if (!["none", "cod", "razorpay"].includes(gateway))
       fail("Choose a supported payment method");
-    if (gateway === "razorpay") fail("Online payments are not available yet", 503);
+    if (gateway === "razorpay" && !razorpayEnabled()) fail("Online payments are not available yet", 503);
     const requestHash = hash(JSON.stringify({
       customer: clean,
       customerId: customerId ? String(customerId) : null,

@@ -84,15 +84,17 @@ export const api = {
     });
   },
 
-  async createRazorpayOrder(orderNumber) {
+  async createRazorpayOrder(orderNumber, accessToken) {
     return fetchJson(`/orders/${encodeURIComponent(orderNumber)}/pay/razorpay`, {
       method: 'POST',
+      headers: { "X-Order-Token": accessToken || "" },
     });
   },
 
-  async verifyRazorpayPayment(orderNumber, paymentData) {
+  async verifyRazorpayPayment(orderNumber, accessToken, paymentData) {
     return fetchJson(`/orders/${encodeURIComponent(orderNumber)}/pay/razorpay/verify`, {
       method: 'POST',
+      headers: { "X-Order-Token": accessToken || "" },
       body: JSON.stringify(paymentData),
     });
   },

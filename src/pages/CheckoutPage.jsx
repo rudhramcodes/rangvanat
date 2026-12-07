@@ -198,6 +198,31 @@ export default function CheckoutPage({ navigate, onOrderComplete }) {
     setStep(2);
   };
 
+  // Opens Razorpay Checkout; resolves with the server's verify response, or a failure object on cancel.
+  const payWithRazorpay = async (orderData, prefill) => {
+    const rz = await api.createRazorpayOrder(orderData.orderNumber, orderData.accessToken);
+    if (!rz?.success) return rz;
+    if (!window.Razorpay) return { success: false, message: 'Payment window could not load. Check your connection and try again.' };
+    const response = await new Promise((resolve) => {
+      const checkout = new window.Razorpay({
+        key: rz.data.keyId,
+        order_id: rz.data.razorpayOrderId,
+        amount: rz.data.amount,
+        currency: rz.data.currency,
+        name: 'Rangvanat',
+        description: `Order ${orderData.orderNumber}`,
+        prefill: { name: prefill.name, email: prefill.email, contact: prefill.phone },
+        timeout: rz.data.expiresInSeconds,
+        theme: { color: '#9E3D1B' },
+        handler: resolve,
+        modal: { ondismiss: () => resolve(null) },
+      });
+      checkout.open();
+    });
+    if (!response) return { success: false, message: 'Payment was not completed. Your bag is saved — you can try again.' };
+    return api.verifyRazorpayPayment(orderData.orderNumber, orderData.accessToken, response);
+  };
+
   const handlePlaceOrder = async () => {
     if (busy || settings?.demoMode) return;
     const errs = validateForm();
@@ -230,17 +255,19 @@ export default function CheckoutPage({ navigate, onOrderComplete }) {
       const orderData = res.data;
       sessionStorage.setItem(`rv_order_${orderData.orderNumber}`, orderData.accessToken || '');
 
-      const codRes = await api.confirmCodOrder(orderData.orderNumber, orderData.accessToken);
-      if (!codRes?.success) {
-        if (codRes?.code === 'CHECKOUT_EXPIRED') sessionStorage.removeItem('rv_checkout');
-        throw new Error(codRes?.message || 'Could not confirm Cash on Delivery');
+      const confirmRes = paymentMethod === 'razorpay'
+        ? await payWithRazorpay(orderData, { name, email, phone })
+        : await api.confirmCodOrder(orderData.orderNumber, orderData.accessToken);
+      if (!confirmRes?.success) {
+        if (confirmRes?.code === 'CHECKOUT_EXPIRED') sessionStorage.removeItem('rv_checkout');
+        throw new Error(confirmRes?.message || 'Could not confirm your order');
       }
-      orderData.payment = { ...orderData.payment, gateway: 'cod', status: codRes.data.paymentStatus };
-      orderData.fulfillment = { ...orderData.fulfillment, status: codRes.data.fulfillmentStatus };
+      orderData.payment = { ...orderData.payment, gateway: confirmRes.data.gateway, status: confirmRes.data.paymentStatus };
+      orderData.fulfillment = { ...orderData.fulfillment, status: confirmRes.data.fulfillmentStatus };
 
       clearCart();
       await refreshCustomer?.();
-      addToast('Order confirmed with the atelier!', 'success');
+      addToast(paymentMethod === 'razorpay' ? 'Payment received. Order confirmed!' : 'Order confirmed with the atelier!', 'success');
       onOrderComplete(orderData);
     } catch (err) {
       setError(err.message || 'Payment or order failed. Please verify your details.');
@@ -591,7 +618,7 @@ export default function CheckoutPage({ navigate, onOrderComplete }) {
                         type="radio"
                         name="paymentMethod"
                         value="razorpay"
-                        disabled
+                        disabled={!settings?.onlinePayments}
                         checked={paymentMethod === 'razorpay'}
                         onChange={() => setPaymentMethod('razorpay')}
                         className="mt-1 accent-[var(--color-clay)]"
@@ -601,12 +628,16 @@ export default function CheckoutPage({ navigate, onOrderComplete }) {
                           <span className="text-sm font-semibold text-[var(--color-ink)]">
                             Razorpay (UPI, Google Pay, PhonePe, Cards, Netbanking)
                           </span>
-                          <span className="text-[11px] font-bold text-[var(--color-success)] bg-[var(--color-cream)] px-2 py-0.5 rounded-[2px]">
-                            Coming soon
-                          </span>
+                          {!settings?.onlinePayments && (
+                            <span className="text-[11px] font-bold text-[var(--color-success)] bg-[var(--color-cream)] px-2 py-0.5 rounded-[2px]">
+                              Coming soon
+                            </span>
+                          )}
                         </div>
                         <p className="text-xs text-[var(--color-muted)] mt-0.5">
-                          Online payments will be available once payment setup is complete.
+                          {settings?.onlinePayments
+                            ? 'Pay securely now. Your order goes to stitching as soon as payment is confirmed.'
+                            : 'Online payments will be available once payment setup is complete.'}
                         </p>
                       </div>
                     </label>
